@@ -2,11 +2,6 @@
 ; PARSING Computer POLICY
 
 Computer
-Software\Microsoft\Windows\CurrentVersion\Policies\Explorer\DisallowRun
-1
-SZ:msedge.exe
-
-Computer
 Software\Policies\Google\Chrome
 DownloadRestrictions
 DWORD:2
@@ -14,7 +9,7 @@ DWORD:2
 Computer
 Software\Policies\Google\Chrome
 ExtensionSettings
-SZ:{"*":{"installation_mode":"blocked","blocked_install_message":"Maxime a bloqu� le t�l�chargement d'extensions par d�faut. Pour t�l�charger une extension sp�cifique veuillez le contacter."}}
+SZ:{"*":{"installation_mode":"blocked","blocked_install_message":"Maxime a bloqu  le t l chargement d'extensions par d faut. Pour t l charger une extension sp cifique veuillez le contacter."}}
 
 Computer
 Software\Policies\Google\Chrome\NotificationsBlockedForUrls
@@ -26,50 +21,6 @@ Software\Policies\Google\Chrome\NotificationsBlockedForUrls
 1
 SZ:*
 
-Computer
-Software\Policies\Microsoft\Internet Explorer\Main
-NotifyDisableIEOptions
-DWORD:1
-
-Computer
-Software\Policies\Microsoft\MicrosoftEdge\Extensions
-ExtensionsEnabled
-DWORD:0
-
-Computer
-Software\Policies\Microsoft\SystemCertificates\Trust\Certificates
-*
-CREATEKEY
-
-Computer
-Software\Policies\Microsoft\SystemCertificates\Trust\CRLs
-*
-CREATEKEY
-
-Computer
-Software\Policies\Microsoft\SystemCertificates\Trust\CTLs
-*
-CREATEKEY
-
-Computer
-Software\Policies\Microsoft\SystemCertificates\TrustedPeople\Certificates
-*
-CREATEKEY
-
-Computer
-Software\Policies\Microsoft\SystemCertificates\TrustedPeople\CRLs
-*
-CREATEKEY
-
-Computer
-Software\Policies\Microsoft\SystemCertificates\TrustedPeople\CTLs
-*
-CREATEKEY
-
-Computer
-Software\Policies\Microsoft\Windows\Safer
-*
-CREATEKEY
 
 ; PARSING COMPLETED.
 ; ----------------------------------------------------------------------
