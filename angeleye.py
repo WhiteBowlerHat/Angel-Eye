@@ -7,7 +7,7 @@ import win32security
 import ctypes
 from PySide6.QtWidgets import (
     QApplication, QWidget, QLabel, QPushButton, QVBoxLayout,
-    QHBoxLayout, QFileDialog, QMessageBox, QComboBox, QLineEdit, QTextEdit, QSizePolicy
+    QHBoxLayout, QFileDialog, QMessageBox, QComboBox, QLineEdit, QTextEdit
 )
 from PySide6.QtGui import QPixmap
 from PySide6.QtCore import Qt
@@ -205,13 +205,15 @@ class LGPOGui(QWidget):
         self.user_combo.addItems(get_local_users())
         layout.addWidget(self.user_combo)
 
-        # Policy selection from folder
+        # Policy file selection (only through the Browse button)
         layout.addWidget(QLabel("Select Policy File:"))
         policy_layout = QHBoxLayout()
-        self.policy_combo = QComboBox()
-        self.policy_combo.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
-        self.load_policy_files()
-        policy_layout.addWidget(self.policy_combo)
+        self.policy_path = None
+        self.policy_field = QLineEdit()
+        self.policy_field.setReadOnly(True)
+        self.policy_field.setFocusPolicy(Qt.NoFocus)
+        self.policy_field.setPlaceholderText("No policy file selected")
+        policy_layout.addWidget(self.policy_field)
 
         browse_button = QPushButton("Browse...")
         browse_button.clicked.connect(self.on_browse_clicked)
@@ -238,15 +240,6 @@ class LGPOGui(QWidget):
 
         self.setLayout(layout)
 
-    def load_policy_files(self):
-        self.policy_combo.clear()
-        if os.path.isdir(self.policy_dir):
-            for file in sorted(os.listdir(self.policy_dir)):
-                if file.lower().endswith(".txt"):
-                    self.policy_combo.addItem(file, os.path.join(self.policy_dir, file))
-        else:
-            self.log_output.append(f"⚠ Policies folder not found: {self.policy_dir}")
-
     def log(self, message):
         self.log_output.append(message)
 
@@ -257,16 +250,12 @@ class LGPOGui(QWidget):
         )
         if not file_path:
             return
-        file_path = os.path.normpath(file_path)
-        index = self.policy_combo.findData(file_path)
-        if index < 0:
-            self.policy_combo.addItem(os.path.basename(file_path), file_path)
-            index = self.policy_combo.count() - 1
-            self.policy_combo.setItemData(index, file_path, Qt.ToolTipRole)
-        self.policy_combo.setCurrentIndex(index)
+        self.policy_path = os.path.normpath(file_path)
+        self.policy_field.setText(os.path.basename(self.policy_path))
+        self.policy_field.setToolTip(self.policy_path)
 
     def selected_policy_path(self):
-        file_path = self.policy_combo.currentData()
+        file_path = self.policy_path
         if not file_path:
             QMessageBox.warning(self, "Missing Policy", "No policy file selected.")
             return None
